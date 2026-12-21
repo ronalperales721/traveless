@@ -1,0 +1,3 @@
+# CLI workspace identifier; this does not link or create a Supabase Cloud project.
+# Retained for future cloud CLI operations. No local service configuration.
+project_id = "traveless"
