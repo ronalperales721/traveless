@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <title>Imagen de prueba / Test image</title>
+  <rect width="800" height="500" fill="#edf0f5"/>
+  <rect x="40" y="40" width="720" height="420" fill="#ffffff" stroke="#c7cfdb"/>
+  <text x="400" y="225" text-anchor="middle" font-family="sans-serif" font-size="32" fill="#172f56">IMAGEN DE PRUEBA</text>
+  <text x="400" y="280" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#52617a">TEST IMAGE</text>
+</svg>

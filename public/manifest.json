@@ -1,0 +1,19 @@
+{
+  "name": "Traveless — Cuaderno Titicaca",
+  "short_name": "Traveless",
+  "description": "Reservas de transporte lacustre y cuaderno de embarque offline en el lago Titicaca, Puno.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#172f56",
+  "lang": "es-PE",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

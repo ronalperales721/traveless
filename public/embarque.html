@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Embarque | Traveless</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/embarque.css">
+  <script src="/vendor/jsqr.js" defer></script>
+  <script type="module" src="/embarque.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/">traveless<span>.</span></a>
+    <nav class="header-links" aria-label="Navegación de embarque">
+      <a id="nav-departures" href="/operador">Mis salidas</a>
+      <a id="nav-account" href="/cuenta">Mi cuenta</a>
+      <button id="lang-btn" type="button" class="secondary nav-lang">English</button>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <div class="heading">
+      <div>
+        <span class="pilot-badge" id="badge-text">CUADERNO OFFLINE · MUELLE TITICACA</span>
+        <h1 id="page-title">Cuaderno de embarque</h1>
+      </div>
+      <div class="status-cluster">
+        <p id="connection">Comprobando conexión…</p>
+        <label class="offline-toggle" for="sim-offline">
+          <input id="sim-offline" type="checkbox">
+          <span id="sim-offline-label">Trabajar en modo sin conexión</span>
+        </label>
+      </div>
+    </div>
+
+    <p class="intro" id="page-intro">Un solo dispositivo por salida. Prepara el manifiesto con conexión antes de ir al muelle.</p>
+    <p id="notice" role="status" aria-live="polite">Abriendo almacenamiento local…</p>
+
+    <div class="integrity-bar" aria-label="Integridad del manifiesto y terminal">
+      <span><strong id="disp-label">DISP:</strong> <code id="device-id">TERMINAL-LOCAL</code></span>
+      <span><strong id="hash-label">HASH:</strong> <code id="manifest-hash">SIN MANIFIESTO</code></span>
+      <span id="route-meta"></span>
+    </div>
+
+    <div class="leaves">
+      <section aria-labelledby="prepare-title">
+        <h2 id="prepare-title">Prepara la salida</h2>
+        <form id="prepare">
+          <label for="departure" id="label-departure">Identificador de la salida</label>
+          <input id="departure" name="departure" required maxlength="36" autocomplete="off" placeholder="UUID de la salida">
+          <button id="prepare-btn">Descargar y preparar</button>
+        </form>
+        <p id="age">Todavía no hay un manifiesto guardado.</p>
+        <p class="small" id="age-help">Se conserva hasta 24 horas después del viaje. Sin conexión no se pueden comprobar revocaciones recientes.</p>
+        <button id="sync" class="secondary" disabled>Sincronizar pendientes</button>
+        <p id="pending">0 pendientes</p>
+        <p id="sync-error" role="alert"></p>
+        <details>
+          <summary id="clear-summary">Borrar datos de este dispositivo</summary>
+          <p id="clear-desc">Se eliminarán el manifiesto y la cola, incluidos los embarques sin enviar. Esta acción no cierra tu sesión online.</p>
+          <button id="clear" class="secondary">Borrar manifiesto y cola</button>
+        </details>
+      </section>
+
+      <section aria-labelledby="scan-title">
+        <h2 id="scan-title">Registra el embarque</h2>
+        <p id="group-note">Un ticket corresponde al grupo completo de pasajeros.</p>
+        <form id="boarding">
+          <label for="ticket" id="label-ticket">Código del ticket</label>
+          <input id="ticket" name="ticket" required maxlength="36" autocomplete="off" placeholder="Escribe o pega el UUID">
+          <button id="register" disabled>Registrar grupo</button>
+        </form>
+        <div class="camera-controls">
+          <button id="camera" class="secondary" disabled>Leer QR con cámara</button>
+          <button id="stop" class="secondary" hidden>Detener cámara</button>
+        </div>
+        <video id="video" muted playsinline hidden aria-label="Vista de la cámara para leer QR"></video>
+        <p id="camera-help" class="small">Compatible con BarcodeDetector y lector QR integrado (Safari/Firefox). La entrada manual siempre funciona sin cámara.</p>
+        <p id="boarding-notice" role="status" aria-live="polite"></p>
+
+        <div class="capacity-meter" aria-label="Control de aforo seguro">
+          <div class="capacity-row">
+            <strong id="boarded-label">Embarcados a bordo: 0 / 0 pasajeros</strong>
+            <span id="capacity-pct" class="capacity-badge">Aforo Seguro: 0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" id="capacity-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="capacity-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <h3 id="manifest-heading">Manifiesto guardado</h3>
+        <p id="summary">Descarga una salida para ver sus tickets.</p>
+        <ul id="tickets"></ul>
+      </section>
+    </div>
+
+    <noscript>Esta herramienta necesita JavaScript para guardar y sincronizar embarques.</noscript>
+  </main>
+  <footer id="page-footer">Traveless · Lago Titicaca, Perú · Control de embarque lacustre.</footer>
+</body>
+</html>
